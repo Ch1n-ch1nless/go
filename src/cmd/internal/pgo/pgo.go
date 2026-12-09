@@ -5,6 +5,12 @@
 // Package pgo contains the compiler-agnostic portions of PGO profile handling.
 // Notably, parsing pprof profiles and serializing/deserializing from a custom
 // intermediate representation.
+//
+// Layout profiles adapt CPU samples to function-level weights for link-time
+// layout. Inlined frames are folded into their physical containing functions.
+// Flat is leaf-only; Cum counts each physical function once per sample. Edges
+// connect adjacent physical frames and are deduplicated per sample. These are
+// sampled weights, not execution counts; FromPProfLayout exposes both proxies.
 package pgo
 
 // Profile contains the processed data from the PGO profile.
