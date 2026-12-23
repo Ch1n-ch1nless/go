@@ -153,4 +153,8 @@ type Flags struct {
 	// TrimBuildCache enables automatic sized-based trimming of the cmd/go build cache.
 	// See https://go.dev/issue/29561.
 	TrimBuildCache bool
+
+	// MakeCopyExpansion enables ssa pass, which looks for a `make` + `copy` pair 
+	// and replaces it with a single call to `runtime.makeslicecopy`
+	MakeCopyExpansion bool
 }
